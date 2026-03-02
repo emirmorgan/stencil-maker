@@ -286,7 +286,7 @@ export default function Home() {
         {/* SETTINGS PANEL */}
         <section className="flex flex-col gap-6 animate-in slide-in-from-left duration-700">
           {/* 1. SOURCE */}
-          <div className="bg-[#0a0a0a] ring-1 ring-white/10 p-6 rounded-[2rem] shadow-2xl relative overflow-hidden group">
+          <div className="bg-[#141414] ring-1 ring-white/10 p-6 rounded-[2rem] shadow-2xl relative overflow-hidden group">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center font-black italic text-xs">
                 01
@@ -327,7 +327,7 @@ export default function Home() {
           </div>
 
           {/* 2. STYLE ARCHITECTURE */}
-          <div className="bg-[#0a0a0a] ring-1 ring-white/10 p-6 rounded-[2rem] shadow-2xl relative">
+          <div className="bg-[#141414] ring-1 ring-white/10 p-6 rounded-[2rem] shadow-2xl relative">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center font-black italic text-xs">
                 02
@@ -342,7 +342,7 @@ export default function Home() {
                 <button
                   key={s.id}
                   onClick={() => setStyle(s.id)}
-                  className={`w-full text-left p-4 rounded-2xl border transition-all relative overflow-hidden group/btn ${
+                  className={`w-full text-left p-4 rounded-2xl border transition-all relative overflow-hidden group/btn cursor-pointer ${
                     style === s.id
                       ? "bg-white border-white"
                       : "bg-[#111] border-white/5 hover:border-white/20"
@@ -371,7 +371,7 @@ export default function Home() {
 
             <div className="space-y-6">
               <div className="space-y-3">
-                <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-white/40">
+                <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-white/60">
                   <span className="flex items-center gap-2">
                     <Sliders className="w-3 h-3" /> Line Intensity
                   </span>
@@ -391,7 +391,7 @@ export default function Home() {
               </div>
 
               <div className="space-y-3">
-                <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-white/40">
+                <div className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest text-white/60">
                   <span className="flex items-center gap-2">
                     <Layers className="w-3 h-3" /> Shadow Depth
                   </span>
@@ -413,7 +413,7 @@ export default function Home() {
           </div>
 
           {/* 3. PRECISION SETTINGS */}
-          <div className="bg-[#0a0a0a] ring-1 ring-white/10 p-6 rounded-[2rem] shadow-2xl relative">
+          <div className="bg-[#141414] ring-1 ring-white/10 p-6 rounded-[2rem] shadow-2xl relative">
             <div className="flex items-center gap-3 mb-6">
               <div className="w-8 h-8 rounded-full bg-white text-black flex items-center justify-center font-black italic text-xs">
                 03
@@ -457,7 +457,7 @@ export default function Home() {
                   <button
                     key={c.id}
                     onClick={() => setLineColor(c.id)}
-                    className={`flex-1 aspect-[4/3] rounded-xl flex items-center justify-center transition-all ${
+                    className={`flex-1 aspect-4/3 rounded-xl flex items-center justify-center transition-all cursor-pointer ${
                       lineColor === c.id
                         ? "ring-2 ring-white ring-offset-4 ring-offset-[#0a0a0a]"
                         : "opacity-40 hover:opacity-100"
@@ -470,17 +470,12 @@ export default function Home() {
           </div>
 
           {/* 4. ACTIONS */}
-          <div className="bg-[#0a0a0a] ring-1 ring-white/10 p-4 rounded-[2rem] flex flex-col gap-3">
+          <div className="bg-[#141414] ring-1 ring-white/10 p-4 rounded-4xl flex flex-col gap-3">
             <button
               onClick={processStencil}
               disabled={!originalUrl || isProcessing || !cvLoaded}
-              className="w-full bg-white hover:bg-white/90 active:scale-[0.98] transition-all text-black font-black uppercase italic tracking-tighter py-5 rounded-[1.5rem] flex items-center justify-center gap-3 disabled:opacity-20 disabled:cursor-not-allowed group"
+              className="w-full bg-white hover:bg-white/90 active:scale-[0.98] transition-all text-black font-black uppercase italic tracking-tighter py-5 rounded-3xl flex items-center justify-center gap-3 disabled:opacity-20 disabled:cursor-not-allowed group cursor-pointer"
             >
-              {isProcessing ? (
-                <RefreshCcw className="w-5 h-5 animate-spin" />
-              ) : (
-                <div className="w-2 h-2 rounded-full bg-red-500 animate-pulse group-hover:bg-black transition-colors" />
-              )}
               {isProcessing ? "Recalculating..." : "Execute Stencil"}
             </button>
             <button
@@ -494,16 +489,16 @@ export default function Home() {
                 setLineColor("black");
                 setLinesOnly(false);
               }}
-              className="py-3 text-[10px] font-black uppercase tracking-[0.2em] text-white/20 hover:text-white transition-colors"
+              className="py-3 text-[10px] font-black uppercase tracking-[0.2em] text-white/70 hover:text-white transition-colors cursor-pointer rounded-2xl"
             >
-              Master Reset
+              Reset
             </button>
           </div>
         </section>
 
         {/* PREVIEW ENGINE */}
         <section className="flex flex-col gap-6 animate-in fade-in duration-1000">
-          <div className="bg-[#0a0a0a] ring-1 ring-white/10 p-8 rounded-[3rem] shadow-2xl flex-1 flex flex-col min-h-[600px] relative overflow-hidden">
+          <div className="bg-[#141414] ring-1 ring-white/10 p-8 rounded-[3rem] shadow-2xl flex-1 flex flex-col h-full max-h-[1000px] relative overflow-hidden">
             {/* Visual Flair */}
             <div className="absolute -top-24 -right-24 w-64 h-64 bg-white/5 rounded-full blur-[100px] pointer-events-none"></div>
 
@@ -581,8 +576,8 @@ export default function Home() {
               ) : (
                 <div className="w-full h-full flex flex-col items-center justify-center text-white/10 group">
                   <ImageIcon className="w-20 h-20 mb-6 opacity-5 bg-white/5 p-4 rounded-3xl group-hover:scale-110 transition-transform duration-1000" />
-                  <p className="font-black italic uppercase tracking-[0.3em] text-[10px]">
-                    Awaiting Master Asset
+                  <p className="text-gray-500 italic uppercase tracking-[0.3em] text-md">
+                    Upload an image to get started
                   </p>
                 </div>
               )}
@@ -603,7 +598,7 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                <div className="text-[10px] font-mono text-white/40 bg-white/5 px-2 py-1 rounded">
+                <div className="text-[10px] font-mono text-white/60 bg-white/5 px-2 py-1 rounded">
                   {styles.find((s) => s.id === style)?.label}
                 </div>
               </div>
@@ -611,9 +606,9 @@ export default function Home() {
               <button
                 onClick={handleDownload}
                 disabled={!processedUrl}
-                className="px-10 py-4 bg-white hover:bg-white/90 text-black font-black uppercase italic tracking-tighter rounded-2xl flex items-center justify-center gap-3 active:scale-95 transition-all shadow-[0_20px_40px_-10px_rgba(255,255,255,0.2)] disabled:opacity-5 disabled:grayscale"
+                className="px-10 py-4 bg-white hover:bg-white/90 text-black font-black uppercase italic tracking-tighter rounded-3xl flex items-center justify-center gap-3 active:scale-95 transition-all shadow-[0_20px_40px_-10px_rgba(255,255,255,0.2)] disabled:opacity-5 disabled:grayscale cursor-pointer"
               >
-                <Download className="w-5 h-5 font-bold" /> Download Master PNG
+                <Download className="w-5 h-5 font-bold" /> Download
               </button>
             </div>
           </div>
